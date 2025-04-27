@@ -1,0 +1,51 @@
+.navbar-area{
+  background-color: #fff;
+  position: relative;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.navbar-area .container-fluid{
+  max-width: 100%;
+  padding-right: 30px;
+  padding-left: 30px;
+}
+
+.navbar-nav{
+  flex-direction: row;
+}
+
+.navbar-nav li{
+  display: block;
+  padding: 5px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.navbar-nav li a:hover,
+.navbar-nav li a:active{
+  color: var(--primaryColor);
+}
+
+form{
+  position: relative;
+  display: inline-block;
+}
+
+form .form-control{
+  border-top-right-radius: unset;
+  border-bottom-right-radius: unset;
+  box-shadow: none;
+}
+
+form .btn{
+  color: var(--primaryColor);
+  border-color: var(--primaryColor);
+  border-top-left-radius: unset;
+  border-bottom-left-radius: unset;
+}
+
+form .btn:hover{
+  color: #fff;
+  background-color: var(--primaryColor);
+}
