@@ -1,0 +1,36 @@
+.home-area{
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(/assets/background_home.jpg);
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.home-area p {
+  font-size: 18px;
+  font-weight: 600;
+}
+.home-area-cuerpo{
+  background-color: #fff;
+  box-shadow: 0 0 20px black;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.home-area h2{
+  text-align: center;
+  color: var(--primaryColor);
+}
+
+form .btn{
+  color: #fff;
+  border-color: var(--primaryColor);
+  background-color: var(--primaryColor);
+}
+
+form .btn:hover{
+  color: #fff;
+  background-color: var(--primaryColor);
+}
