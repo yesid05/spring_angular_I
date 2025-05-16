@@ -1,0 +1,68 @@
+.hotel-list-area{
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.hotel-list-area h4{
+  text-align: center;
+}
+
+.hotel-list-sidebar{
+  background-color: #f9f9f9;
+}
+
+.hotel-list-sidebar-search input{
+  box-shadow: none;
+}
+
+.form-select{
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.hotel-list-sidebar-search input:hover,
+.hotel-list-sidebar-search input:focus,
+.form-select:hover,
+.form-select:focus{
+  border-color: var(--primaryColor);
+}
+
+.hotel-list-sidebar-price{
+  margin-top: 15px;
+}
+
+.hotel-list-main{
+  padding-left: 15px;
+}
+
+.hotel-list-main li{
+  list-style: none;
+}
+
+.hotel-list-main-option{
+  margin-bottom: 15px;
+}
+
+.card{
+  margin-bottom: 15px;
+}
+
+.card-header{
+  padding: 0;
+  border-bottom: none;
+  color: transparent;
+  background-color: transparent;
+}
+
+.card-header a img{
+  object-fit: contain;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.card-body-rating i{
+  color: #f99e29;
+}
+.card-body-rating span{
+  margin-left: 5px;
+}
