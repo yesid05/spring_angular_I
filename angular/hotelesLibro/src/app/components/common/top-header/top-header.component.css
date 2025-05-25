@@ -62,3 +62,14 @@
 .top-header-right-content li a:hover{
   color: var(--primaryColor);
 }
+
+@media only screen and (max-width: 575px) {
+
+  .top-header-area{
+    text-align: center;
+  }
+
+  .top-header-right-content{
+    text-align: center;
+  }
+}

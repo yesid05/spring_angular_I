@@ -47,3 +47,11 @@ form .btn:hover{
   color: #fff;
   background-color: var(--primaryColor);
 }
+
+@media only screen and (max-width: 768px) {
+
+  .navbar{
+    flex-direction: column;
+  }
+
+}

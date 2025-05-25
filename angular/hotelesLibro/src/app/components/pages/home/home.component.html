@@ -11,39 +11,55 @@
       </p>
       <form action="">
         <div class="row align-items-center">
-          <div class="col-6 mb-3">
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
             <div class="form-group">
               <label for="txtLugar" class="form-label">Lugar:</label>
               <div class="input-group">
                 <div class="input-group-text"><i class="bi bi-geo-alt-fill"></i></div>
-                <input type="text" class="form-control" name="txtLugar" id="txtLugar">
+                <input type="text" class="form-control form-control-sm" name="txtLugar" id="txtLugar">
               </div>
 
             </div>
           </div>
-          <div class="col-6 mb-3">
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
             <div class="form-group">
               <label for="txtPsajero" class="form-label">Pasajero(s):</label>
               <div class="input-group">
                 <div class="input-group-text"><i class="bi bi-people-fill"></i></div>
-                <input type="text" class="form-control"  name="txtPsajero" id="txtPsajero">
+                <input type="text" class="form-control form-control-sm"  name="txtPsajero" id="txtPsajero">
               </div>
             </div>
           </div>
-          <div class="col-6 mb-3">
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
             <div class="form-group">
               <label for="txtFechaEntrada" class="form-label">Fecha Entrada:</label>
-              <dp-date-picker theme="dp-material" placeholder="Ingrese la fecha de entrada" [config]="fechaConfig" required="true"></dp-date-picker>
-              <!--<input type="text" name="txtFechaEntrada" id="txtFechaEntrada">-->
-              <span><i class="bi bi-calendar"></i></span>
+              <div class="input-group">
+                <div class="input-group-text"><i class="bi bi-calendar"></i></div>
+                <dp-date-picker
+                  theme="dp-material"
+                  class="form-control"
+                  placeholder="Ingrese la fecha de entrada"
+                  [config]="fechaConfig"
+                  required="true">
+                </dp-date-picker>
+                <!--<input type="text" name="txtFechaEntrada" id="txtFechaEntrada">-->
+              </div>
             </div>
           </div>
-          <div class="col-6 mb-3">
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
             <div class="form-group">
               <label for="txtFechaSalida" class="form-label">Fecha Salida:</label>
-              <dp-date-picker theme="dp-material" placeholder="Ingrese la fecha de salida" [config]="fechaConfig" required="true"></dp-date-picker>
+              <div class="input-group">
+                <div class="input-group-text"><i class="bi bi-calendar"></i></div>
+                <dp-date-picker
+                  theme="dp-material"
+                  class="form-control"
+                  placeholder="Ingrese la fecha de salida"
+                  [config]="fechaConfig"
+                  required="true">
+                </dp-date-picker>
+              </div>
               <!--<input type="text" name="txtFechaSalida" id="txtFechaSalida">-->
-              <span class="ml-1"><i class="bi bi-calendar"></i></span>
             </div>
           </div>
           <div>

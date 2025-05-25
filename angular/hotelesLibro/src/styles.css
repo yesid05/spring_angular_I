@@ -1,5 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
+@import url('@angular/cdk/overlay-prebuilt.css');
+
 :root{
   --paragraphColor: #696969;
   --primaryColor: #924dff;
@@ -15,4 +17,11 @@ ul{
   margin-inline-start: 0px;
   margin-inline-end: 0px;
   padding-inline-start: 0px;
+}
+
+dp-date-picker.dp-material .dp-picker-input{
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  border: none;
 }
