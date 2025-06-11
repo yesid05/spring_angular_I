@@ -1,0 +1,17 @@
+-----------------------------------------------------------------------
+Red de los contenedores
+------------------------------------------------------------------------
+sudo docker network create -d bridge spring-net
+
+------------------------------------------------------------------------
+Contenedores para el manejo de base de datos
+------------------------------------------------------------------------
+-- Ambiente local y desarrollo
+sudo docker run --name mysql --network spring-net -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=springdb -p 3306:3306 -d mysql:8.0-debian
+
+-- Ambiente producción
+sudo docker run --name mysql --network spring-net -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=springdb -d mysql:8.0-debian
+
+-- Php my admin
+sudo docker run --name mysqladmin --network spring-net -e PMA_HOST=mysql -e MYSQL_ROOT_PASSWORD=root123 -p 80:80 -d phpmyadmin:5.2.1-apache
+sudo docker run --name mysqladmin --network spring-net -e PMA_ARBITRARY=1 -p 80:80 -d phpmyadmin:5.2.1-apache
