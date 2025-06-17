@@ -69,3 +69,30 @@ CREATE TABLE hotel_tiene_critica(
     id_critica INT
 ) ENGINE = INNODB DEFAULT CHARSET = utf8;
 
+ALTER TABLE
+    ciudad ADD CONSTRAINT fk_ciudad_id_pais FOREIGN KEY(id_pais) REFERENCES pais(id);
+
+ALTER TABLE
+    direccion ADD CONSTRAINT fk_direccion_id_ciudad FOREIGN KEY(id_ciudad) REFERENCES ciudad(id);
+
+ALTER TABLE
+    reserva ADD CONSTRAINT fk_reserva_id_habitacion FOREIGN KEY(id_habitacion) REFERENCES habitacion(id);
+
+ALTER TABLE
+    imagen ADD CONSTRAINT fk_imagen_id_hotel FOREIGN KEY(id_hotel) REFERENCES hotel (id);
+
+ALTER TABLE
+    habitacion ADD CONSTRAINT fk_habitacion_id_hotel FOREIGN KEY(id_hotel) REFERENCES hotel (id);
+
+ALTER TABLE
+    hotel_tiene_servicio ADD CONSTRAINT fk_hotel_tiene_servicio_id_hotel FOREIGN KEY(id_hotel) REFERENCES hotel (id);
+ALTER TABLE
+    hotel_tiene_servicio ADD CONSTRAINT fk_hotel_tiene_servicio_id_servicio FOREIGN KEY(id_servicio) REFERENCES servicio (id);
+
+ALTER TABLE
+    hotel_tiene_critica ADD CONSTRAINT fk_hotel_tiene_critica_id_hotel FOREIGN KEY(id_hotel) REFERENCES hotel (id);
+ALTER TABLE
+    hotel_tiene_critica ADD CONSTRAINT fk_hotel_tiene_critica_id_critica FOREIGN KEY(id_critica) REFERENCES critica (id);
+
+ALTER TABLE
+    hotel ADD CONSTRAINT fk_hotel_id_direccion FOREIGN KEY(id_direccion) REFERENCES direccion (id);
