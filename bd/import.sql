@@ -155,6 +155,8 @@ INSERT INTO habitacion (id_hotel,numero,descripcion,numero_pasajero,precio) VALU
 INSERT INTO reserva (id_habitacion,fecha_ingreso,fecha_salida) VALUES (1,'2024-06-12','2024-06-14');
 INSERT INTO reserva (id_habitacion,fecha_ingreso,fecha_salida) VALUES (2,'2024-06-13','2024-06-14');
 INSERT INTO reserva (id_habitacion,fecha_ingreso,fecha_salida) VALUES (3,'2024-06-11','2024-06-12');
+INSERT INTO reserva (id_habitacion,fecha_ingreso,fecha_salida) VALUES (2,'2024-06-10','2024-06-11');
+INSERT INTO reserva (id_habitacion,fecha_ingreso,fecha_salida) VALUES (10,'2024-06-09','2024-06-10');
 
 /* insertar en la tabala hotel tiene critica*/
 INSERT INTO hotel_tiene_critica (id_hotel,id_critica) VALUES (1,1);
@@ -197,3 +199,704 @@ INSERT INTO imagen (id_hotel,ruta,principal) VALUES (3,'kyux-1.jpg',1);
 INSERT INTO imagen (id_hotel,ruta,principal) VALUES (3,'kyux-2.jpg',0);
 INSERT INTO imagen (id_hotel,ruta,principal) VALUES (3,'kyux-3.jpg',0);
 INSERT INTO imagen (id_hotel,ruta,principal) VALUES (3,'kyux-4.jpg',0);
+
+/** Procedimientos almacenados **/
+
+/** 
+* Consulta para obtener la lista de habitaciones que no tienen una reserva
+**/
+
+SELECT
+    *
+FROM
+    habitacion AS h
+LEFT JOIN reserva AS r
+ON
+    h.id = r.id_habitacion
+WHERE
+    r.id_habitacion IS NULL
+
+/** 
+* Consulta para obtener la lista de hoteles que tienen habitaciones sin  una reserva
+**/
+
+SELECT
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre,
+    AVG(htc.precio)
+FROM
+    hotel AS h
+JOIN imagen AS i
+ON
+    h.id = i.id_hotel
+JOIN direccion AS d
+ON
+    h.id_direccion = d.id
+JOIN ciudad AS c
+ON
+    d.id_ciudad = c.id
+JOIN habitacion AS htc
+ON
+    h.id = htc.id_hotel
+LEFT JOIN reserva AS r
+ON
+    htc.id = r.id_habitacion
+WHERE
+    r.id_habitacion IS NULL AND i.principal = TRUE
+GROUP BY
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre
+
+/** 
+* Consulta para obtener la lista de habitaciones que tienen almenos una
+* reserva en la fecha determinada.
+**/
+
+SELECT
+    *
+FROM
+    habitacion AS h
+JOIN reserva AS r
+ON
+    r.id_habitacion = h.id
+WHERE
+    (
+        r.fecha_ingreso >= '2024-06-10' AND r.fecha_salida <= '2024-06-12'
+    ) OR(
+        r.fecha_ingreso <= '2024-06-12' AND r.fecha_salida >= '2024-06-10'
+    )
+GROUP BY h.id_hotel;
+
+/**
+* Consulta para obtener la lista de hoteles que tienen disponible almenos una habitación
+*  en una fecha determinada.
+*/
+
+SELECT
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre,
+    AVG(htc.precio)
+FROM
+    hotel AS h
+JOIN imagen AS i
+ON
+    h.id = i.id_hotel
+JOIN direccion AS d
+ON
+    h.id_direccion = d.id
+JOIN ciudad AS c
+ON
+    d.id_ciudad = c.id
+JOIN habitacion AS htc
+ON
+    h.id = htc.id_hotel
+JOIN reserva AS r
+ON
+    htc.id = r.id_habitacion
+WHERE
+    i.principal = TRUE AND r.id NOT IN(
+    SELECT
+        r.id
+    FROM
+        habitacion AS h
+    JOIN reserva AS r
+    ON
+        r.id_habitacion = h.id
+    WHERE
+        (
+            r.fecha_ingreso >= '2024-06-11' AND r.fecha_salida <= '2024-06-12'
+        ) OR(
+            r.fecha_ingreso <= '2024-06-12' AND r.fecha_salida >= '2024-06-11'
+        )
+)
+GROUP BY
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre
+
+/**
+* Consulta para obtener la lista de hoteles que tienen disponible almenos una habitación
+* Por ciudad y por numero de pasajero
+*/
+
+SELECT
+    h.id,
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre,
+    AVG(htc.precio)
+FROM
+    hotel AS h
+JOIN imagen AS i
+ON
+    h.id = i.id_hotel
+JOIN direccion AS d
+ON
+    h.id_direccion = d.id
+JOIN ciudad AS c
+ON
+    d.id_ciudad = c.id
+JOIN habitacion AS htc
+ON
+    h.id = htc.id_hotel
+JOIN reserva AS r
+ON
+    htc.id = r.id_habitacion
+WHERE
+    i.principal = TRUE AND c.nombre LIKE CONCAT('%', '', '%') AND htc.numero_pasajero = 3 AND r.id NOT IN(
+    SELECT
+        r.id
+    FROM
+        habitacion AS h
+    JOIN reserva AS r
+    ON
+        r.id_habitacion = h.id
+    WHERE
+        (
+            r.fecha_ingreso >= '2024-06-11' AND r.fecha_salida <= '2024-06-12'
+        ) OR(
+            r.fecha_ingreso <= '2024-06-12' AND r.fecha_salida >= '2024-06-11'
+        )
+)
+GROUP BY
+    h.id,
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre
+UNION
+SELECT
+    h.id,
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre,
+    AVG(htc.precio)
+FROM
+    hotel AS h
+JOIN imagen AS i
+ON
+    h.id = i.id_hotel
+JOIN direccion AS d
+ON
+    h.id_direccion = d.id
+JOIN ciudad AS c
+ON
+    d.id_ciudad = c.id
+JOIN habitacion AS htc
+ON
+    h.id = htc.id_hotel
+LEFT JOIN reserva AS r
+ON
+    htc.id = r.id_habitacion
+WHERE
+    r.id_habitacion IS NULL AND i.principal = TRUE AND c.nombre LIKE CONCAT('%', '', '%') AND htc.numero_pasajero = 3
+GROUP BY
+    h.id,
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre
+
+/**
+* Consulta combinada para obtener la lista de hoteles que tienen disponible almenos una habitación.
+*/
+
+SELECT
+    id,
+    nombre,
+    descripcion,
+    ruta,
+    direccion,
+    nombreCiudad,
+    AVG(precio)
+FROM
+    (
+    SELECT
+        h.id,
+        h.nombre,
+        h.descripcion,
+        i.ruta,
+        CONCAT(d.calle, ' ', d.numero) AS direccion,
+        c.nombre AS nombreCiudad,
+        htc.precio
+    FROM
+        hotel AS h
+    JOIN imagen AS i
+    ON
+        h.id = i.id_hotel
+    JOIN direccion AS d
+    ON
+        h.id_direccion = d.id
+    JOIN ciudad AS c
+    ON
+        d.id_ciudad = c.id
+    JOIN habitacion AS htc
+    ON
+        h.id = htc.id_hotel
+    JOIN reserva AS r
+    ON
+        htc.id = r.id_habitacion
+    WHERE
+        i.principal = TRUE AND c.nombre LIKE CONCAT('%', '', '%') AND r.id NOT IN(
+        SELECT
+            r.id
+        FROM
+            habitacion AS h
+        JOIN reserva AS r
+        ON
+            r.id_habitacion = h.id
+        WHERE
+            (
+                r.fecha_ingreso >= '2024-06-09' AND r.fecha_salida <= '2024-06-10'
+            ) OR(
+                r.fecha_ingreso <= '2024-06-10' AND r.fecha_salida >= '2024-06-09'
+            )
+    )
+    UNION
+    SELECT
+        h.id,
+        h.nombre,
+        h.descripcion,
+        i.ruta,
+        CONCAT(d.calle, ' ', d.numero) AS direccion,
+        c.nombre AS nombreCiudad,
+        htc.precio
+    FROM
+        hotel AS h
+    JOIN imagen AS i
+    ON
+        h.id = i.id_hotel
+    JOIN direccion AS d
+    ON
+        h.id_direccion = d.id
+    JOIN ciudad AS c
+    ON
+        d.id_ciudad = c.id
+    JOIN habitacion AS htc
+    ON
+        h.id = htc.id_hotel
+    LEFT JOIN reserva AS r
+    ON
+        htc.id = r.id_habitacion
+    WHERE
+        r.id_habitacion IS NULL AND i.principal = TRUE AND c.nombre LIKE CONCAT('%', '', '%')
+    ) AS resultado_combinado
+GROUP BY
+    id,
+    nombre,
+    descripcion,
+    ruta,
+    direccion,
+    nombreCiudad
+
+/** Procedimiento almacenado para obtener los hoteles disponibles **/
+
+DELIMITER
+    $$
+DROP
+PROCEDURE IF EXISTS darHotelesDisponibles $$
+CREATE PROCEDURE darHotelesDisponibles(
+    IN fechaInicio DATE,
+    IN fechaFin DATE,
+    IN unaCiudad VARCHAR(255),
+    IN numeroPasajero INT
+)
+BEGIN
+    SELECT
+    id,
+    nombre,
+    descripcion,
+    ruta,
+    direccion,
+    nombreCiudad,
+    AVG(precio)
+	FROM
+    (
+    SELECT
+        h.id,
+        h.nombre,
+        h.descripcion,
+        i.ruta,
+        CONCAT(d.calle, ' ', d.numero) AS direccion,
+        c.nombre AS nombreCiudad,
+        htc.precio
+    FROM
+        hotel AS h
+    JOIN imagen AS i
+    ON
+        h.id = i.id_hotel
+    JOIN direccion AS d
+    ON
+        h.id_direccion = d.id
+    JOIN ciudad AS c
+    ON
+        d.id_ciudad = c.id
+    JOIN habitacion AS htc
+    ON
+        h.id = htc.id_hotel
+    JOIN reserva AS r
+    ON
+        htc.id = r.id_habitacion
+    WHERE
+        i.principal = TRUE AND c.nombre LIKE CONCAT('%', unaCiudad, '%') AND(
+            numeroPasajero IS NULL OR htc.numero_pasajero = numeroPasajero
+        )  AND r.id NOT IN(
+        SELECT
+            r.id
+        FROM
+            habitacion AS h
+        JOIN reserva AS r
+        ON
+            r.id_habitacion = h.id
+        WHERE
+            (
+                r.fecha_ingreso >= fechaInicio AND r.fecha_salida <= fechaFin
+            ) OR(
+                r.fecha_ingreso <= fechaFin AND r.fecha_salida >= fechaInicio
+            )
+    )
+    UNION
+    SELECT
+        h.id,
+        h.nombre,
+        h.descripcion,
+        i.ruta,
+        CONCAT(d.calle, ' ', d.numero) AS direccion,
+        c.nombre AS nombreCiudad,
+        htc.precio
+    FROM
+        hotel AS h
+    JOIN imagen AS i
+    ON
+        h.id = i.id_hotel
+    JOIN direccion AS d
+    ON
+        h.id_direccion = d.id
+    JOIN ciudad AS c
+    ON
+        d.id_ciudad = c.id
+    JOIN habitacion AS htc
+    ON
+        h.id = htc.id_hotel
+    LEFT JOIN reserva AS r
+    ON
+        htc.id = r.id_habitacion
+    WHERE
+        r.id_habitacion IS NULL AND i.principal = TRUE AND c.nombre LIKE CONCAT('%', unaCiudad, '%') AND(
+            numeroPasajero IS NULL OR htc.numero_pasajero = numeroPasajero
+        )
+    ) AS resultado_combinado
+	GROUP BY
+        id,
+        nombre,
+        descripcion,
+        ruta,
+        direccion,
+        nombreCiudad;
+END $$
+DELIMITER
+    ;
+/**------------------------------------------------**/
+
+/**
+* Consulta para obtener la lista de servicios de un hotel
+*/
+
+SELECT
+    h.nombre,
+    s.nombre
+FROM
+    hotel AS h
+JOIN hotel_tiene_servicio AS hts
+ON
+    h.id = hts.id_hotel
+JOIN servicio AS s
+ON
+    s.id = hts.id_servicio
+WHERE
+    h.id IN('1')
+ORDER BY
+    h.nombre,
+    s.nombre;
+
+/** Procedimiento almacenado para obtener los servicios del hotel **/
+
+DELIMITER
+    $$
+DROP
+PROCEDURE IF EXISTS darServicioPorHotel $$
+CREATE PROCEDURE darServicioPorHotel(IN idHotel TEXT)
+BEGIN
+    SET
+        @query = CONCAT(
+            'SELECT h.nombre, s.nombre FROM hotel AS h
+            JOIN hotel_tiene_servicio AS hts
+            ON h.id = hts.id_hotel
+            JOIN servicio AS s
+            ON s.id = hts.id_servicio
+            WHERE h.id IN(',idHotel,')
+            ORDER BY h.nombre, s.nombre;'
+        ) ;
+    PREPARE stmt FROM @query;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+END $$
+DELIMITER ;
+
+/**------------------------------------------------**/
+
+/*
+* Consulta para obtener la calificación de un hotel
+*/
+
+SELECT
+    cr.calificacion,
+    cr.descripcion
+FROM
+    critica AS cr
+WHERE
+    cr.calificacion =(
+    SELECT
+        AVG(c.calificacion)
+    FROM
+        hotel AS h
+    JOIN hotel_tiene_critica AS htc
+    ON
+        h.id = htc.id_hotel
+    JOIN critica AS c
+    ON
+        c.id = htc.id_critica
+    WHERE
+        h.id IN ('1')
+    );
+
+/** Procedimiento almacenado paara obtener la critica del hotel **/
+
+DELIMITER 
+$$
+DROP
+PROCEDURE IF EXISTS darCriticaPorHotel $$
+CREATE PROCEDURE darCriticaPorHotel(IN idHotel TEXT)
+BEGIN
+    SET
+        @query = CONCAT(
+            'SELECT
+                cr.calificacion,
+                cr.descripcion
+            FROM
+                critica AS cr
+            WHERE
+                cr.calificacion =(
+                SELECT
+                    AVG(c.calificacion)
+                FROM
+                    hotel AS h
+                JOIN hotel_tiene_critica AS htc
+                ON
+                    h.id = htc.id_hotel
+                JOIN critica AS c
+                ON
+                    c.id = htc.id_critica
+                WHERE
+                    h.id IN (',idHotel,'));'
+        ) ;
+    PREPARE stmt FROM @query;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+END $$
+DELIMITER ;
+
+/**------------------------------------------------**/
+
+/*
+* Consulta para saber si una habitación esta ocupada
+* en una fecha determinada.
+*/
+
+SELECT
+        h.id
+    FROM
+        reserva AS r
+    JOIN habitacion AS h
+    ON
+        h.id = r.id_habitacion
+    WHERE
+         (
+            r.fecha_ingreso >= '2024-06-11' AND r.fecha_salida <= '2024-06-11'
+        ) OR(
+            r.fecha_ingreso <= '2024-06-11' AND r.fecha_salida >= '2024-06-11'
+        )
+
+/*
+* Consulta para saber que habitaciones de un hotel estan
+* ocupadas en una fecha determinada.
+*/
+
+SELECT
+    h.id,
+    h.numero,
+    h.descripcion,
+    h.numero_pasajero,
+    h.precio,
+    CASE WHEN h.id in (
+    SELECT
+        h.id
+    FROM
+        reserva AS r
+    JOIN habitacion AS h
+    ON
+        h.id = r.id_habitacion
+    WHERE
+         (
+            r.fecha_ingreso >= '2024-06-12' AND r.fecha_salida <= '2024-06-12'
+        ) OR(
+            r.fecha_ingreso <= '2024-06-12' AND r.fecha_salida >= '2024-06-12'
+        )
+) THEN true ELSE false
+END AS ocupada
+FROM
+    habitacion AS h
+    WHERE h.id_hotel = 1
+
+/** Procedimiento almacenado paara obtener las habitaciones del hotel **/
+
+DELIMITER
+    $$
+DROP
+PROCEDURE IF EXISTS darHabitacionesPorHotel $$
+CREATE PROCEDURE darHabitacionesPorHotel(
+    IN fechaInicio DATE,
+    IN fechaFin DATE,
+    IN unHotel INT
+)
+BEGIN
+    SELECT
+        h.id,
+        h.numero,
+        h.descripcion,
+        h.numero_pasajero,
+        h.precio,
+        CASE WHEN h.id IN(
+        SELECT
+            h.id
+        FROM
+            reserva AS r
+        JOIN habitacion AS h
+        ON
+            h.id = r.id_habitacion
+        WHERE
+            (
+                r.fecha_ingreso >= fechaInicio AND r.fecha_salida <= fechaFin
+            ) OR(
+                r.fecha_ingreso <= fechaFin AND r.fecha_salida >= fechaInicio
+            )
+    ) THEN TRUE ELSE FALSE
+END AS ocupada
+FROM
+    habitacion AS h
+WHERE
+    h.id_hotel = unHotel;
+END $$
+DELIMITER
+    ;
+
+/**------------------------------------------------**/
+
+/*
+* Consulta para obtener los hoteles por nombre
+*/
+SELECT
+    h.id,
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre,
+    AVG(htc.precio)
+FROM
+    hotel AS h
+JOIN imagen AS i
+ON
+    h.id = i.id_hotel
+JOIN direccion AS d
+ON
+    h.id_direccion = d.id
+JOIN ciudad AS c
+ON
+    d.id_ciudad = c.id
+JOIN habitacion AS htc
+ON
+    h.id = htc.id_hotel
+WHERE
+    h.nombre LIKE '%x%' AND i.principal = TRUE
+GROUP BY
+    h.id,
+    h.nombre,
+    h.descripcion,
+    i.ruta,
+    CONCAT(d.calle, ' ', d.numero),
+    c.nombre;
+
+/** Procedimiento almacenado paara obtener un hotel por su nombre **/
+
+DELIMITER
+    $$
+DROP
+PROCEDURE IF EXISTS darHotelPorNombre $$
+CREATE PROCEDURE darHotelPorNombre(IN unNombre VARCHAR(100))
+BEGIN
+    SELECT
+        h.id,
+        h.nombre,
+        h.descripcion,
+        i.ruta,
+        CONCAT(d.calle, ' ', d.numero),
+        c.nombre,
+        AVG(htc.precio)
+    FROM
+        hotel AS h
+    JOIN imagen AS i
+    ON
+        h.id = i.id_hotel
+    JOIN direccion AS d
+    ON
+        h.id_direccion = d.id
+    JOIN ciudad AS c
+    ON
+        d.id_ciudad = c.id
+    JOIN habitacion AS htc
+    ON
+        h.id = htc.id_hotel
+    WHERE
+        h.nombre LIKE concat('%',unNombre,'%') AND i.principal = TRUE
+    GROUP BY
+        h.id,
+        h.nombre,
+        h.descripcion,
+        i.ruta,
+        CONCAT(d.calle, ' ', d.numero),
+        c.nombre ;
+END $$
+DELIMITER
+    ;
+
+https://www.booking.com/hotel/co/juliette-maison.es.html?label=bogota-3e*7gTJmGN9OxP0vwVqxxgS239951522128%3Apl%3Ata%3Ap1700%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-169717479%3Alp1029373%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YdnZzv7u3SiOco5fpqS0M1M&gclid=EAIaIQobChMIoICz0d_WjQMV6vHjBx0kBSPiEAAYAiAAEgJ3ePD_BwE&aid=306396#map_closed
+https://www.booking.com/hotel/co/kyux.es.html?aid=306396&label=bogota-3e%2A7gTJmGN9OxP0vwVqxxgS239951522128%3Apl%3Ata%3Ap1700%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-169717479%3Alp1029373%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YdnZzv7u3SiOco5fpqS0M1M&sid=c295d7cfec300111c36e7331997368a2&dest_id=-592318&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1749005230&srpvid=7c9c139547810342&type=total&ucfs=1&#map_closed
+https://www.booking.com/hotel/co/embajada-real.es.html?label=bogota-3e*7gTJmGN9OxP0vwVqxxgS239951522128%3Apl%3Ata%3Ap1700%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-169717479%3Alp1029373%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YdnZzv7u3SiOco5fpqS0M1M&gclid=EAIaIQobChMIoICz0d_WjQMV6vHjBx0kBSPiEAAYAiAAEgJ3ePD_BwE&aid=306396#map_closed
