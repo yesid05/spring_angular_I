@@ -1,0 +1,103 @@
+package co.spring.angular.microservicios.controlador;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import co.spring.angular.microservicios.iservicio.IHabitacionServ;
+import co.spring.angular.microservicios.iservicio.IHotelServ;
+import co.spring.angular.microservicios.iservicio.IImagenServ;
+import co.spring.angular.microservicios.persistencia.bo.Hotel;
+import co.spring.angular.microservicios.persistencia.bo.Imagen;
+import co.spring.angular.microservicios.validador.HotelDisponibe;
+import co.spring.angular.microservicios.validador.HotelHabitacion;
+import co.spring.angular.microservicios.validador.HotelNombre;
+
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+
+
+@RestController
+@RequestMapping(path = "/api/hotel")
+public class HotelCtrl {
+
+    @Autowired
+    private IHotelServ iHotelServ;
+
+    @Autowired
+    private IImagenServ iImagenServ;
+
+    @Autowired
+    private IHabitacionServ iHabitacionServ;
+    
+    @PostMapping(path = "/",
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<?> darDisponibles(@RequestBody HotelDisponibe unHotelDisponible){
+        
+        List<Map<Object,Object>> listaHotelesDisponibles = iHotelServ.darHotelesDisponibles(unHotelDisponible.getFechaInicio(), unHotelDisponible.getFechaFin(),unHotelDisponible.getUnaCiudad(),unHotelDisponible.getUnNumeroPasajero());
+                
+        if(listaHotelesDisponibles.isEmpty())
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return ResponseEntity.ok(listaHotelesDisponibles);
+
+    }
+
+    @GetMapping("/{id}")    
+    public ResponseEntity<Hotel> darPorId(@PathVariable long id){
+        
+        Hotel unHotel = iHotelServ.buscarPorId(id).orElseThrow();   
+        
+        return ResponseEntity.ok(unHotel);
+
+    }
+
+    @GetMapping("/{id}/imagenes")
+    public ResponseEntity<List<Imagen>> darImagenes(@PathVariable long id) {
+
+        List<Imagen> unaListaDeImagenes = iImagenServ.buscarPorHotel(id);
+
+        if(unaListaDeImagenes.isEmpty())
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return ResponseEntity.ok(unaListaDeImagenes);
+        
+    }
+
+    @PostMapping("/{id}/habitaciones")
+    public ResponseEntity<?> darHabitaciones(@RequestBody HotelHabitacion unHotelHabitacion) {
+        
+        List<Map<Object,Object>> listaHabitacion = iHabitacionServ.buscarPorHotel(unHotelHabitacion.getFechaInicio(), unHotelHabitacion.getFechaFin(), unHotelHabitacion.getId());
+
+        if(listaHabitacion.isEmpty())
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok(listaHabitacion);
+
+    }
+
+    @PostMapping("/nombre")
+    public ResponseEntity<?> darPorNombre(@RequestBody HotelNombre unHotelNombre) {
+        
+        List<Map<Object,Object>> listaHotelesPorNombre = iHotelServ.buscarPorNombre(unHotelNombre.getNombre());
+
+        if(listaHotelesPorNombre.isEmpty())
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        
+        return ResponseEntity.ok(listaHotelesPorNombre);
+    }
+    
+    
+    
+}
