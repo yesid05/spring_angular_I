@@ -29,11 +29,24 @@ public class CriticaCtrl {
     @GetMapping("/{id}")
     public ResponseEntity<?> darCriticaPorHotel (@PathVariable String id) {
 
-        List<Map<Object,Object>> listaDeCriticas = criticaServ.darCriticaPorHotel(id);
+        logger.info("Critica - Dar critica por hotel: "+id);
 
-        if(listaDeCriticas.isEmpty())
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        return ResponseEntity.ok(listaDeCriticas);
+        try {
+
+            List<Map<Object,Object>> listaDeCriticas = criticaServ.darCriticaPorHotel(id);
+
+            if(listaDeCriticas.isEmpty())
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            return ResponseEntity.ok(listaDeCriticas);
+            
+        } catch (Exception e) {
+            
+            logger.error("Critica - Dar critica por hotel: ", e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        
 
     }
     

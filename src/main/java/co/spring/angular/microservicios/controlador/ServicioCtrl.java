@@ -29,12 +29,26 @@ public class ServicioCtrl {
     @GetMapping("/{id}")
     public ResponseEntity<?> darServicioPorHotel(@PathVariable String id){
 
-        List<Map<Object,Object>> listaServicios = servicioServ.darServicioPorHotel(id);
+        logger.info("Servicio - Dar servicio por hotel: "+id);
 
-        if(listaServicios.isEmpty())
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        try {
 
-        return ResponseEntity.ok(listaServicios);      
+            List<Map<Object,Object>> listaServicios = servicioServ.darServicioPorHotel(id);
+
+            if(listaServicios.isEmpty())
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+            return ResponseEntity.ok(listaServicios);  
+            
+        } catch (Exception e) {
+            
+            logger.error("Servicio - Dar servicio por hotel: ", e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+
+        }
+
+            
 
     }
 

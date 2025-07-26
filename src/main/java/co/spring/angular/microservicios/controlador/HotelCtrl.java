@@ -2,7 +2,6 @@ package co.spring.angular.microservicios.controlador;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,6 +31,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequestMapping(path = "/api/hotel")
 public class HotelCtrl {
 
+    private static final Logger logger = LoggerFactory.getLogger(HotelCtrl.class);
+
     @Autowired
     private IHotelServ iHotelServ;
 
@@ -47,55 +48,122 @@ public class HotelCtrl {
     )
     public ResponseEntity<?> darDisponibles(@RequestBody HotelDisponibe unHotelDisponible){
         
-        List<Map<Object,Object>> listaHotelesDisponibles = iHotelServ.darHotelesDisponibles(unHotelDisponible.getFechaInicio(), unHotelDisponible.getFechaFin(),unHotelDisponible.getUnaCiudad(),unHotelDisponible.getUnNumeroPasajero());
+        logger.info("Hotel - Dar disponibles: "+unHotelDisponible);
+
+        try {
+            List<Map<Object,Object>> listaHotelesDisponibles = iHotelServ.darHotelesDisponibles(unHotelDisponible.getFechaInicio(), unHotelDisponible.getFechaFin(),unHotelDisponible.getUnaCiudad(),unHotelDisponible.getUnNumeroPasajero());
                 
-        if(listaHotelesDisponibles.isEmpty())
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        return ResponseEntity.ok(listaHotelesDisponibles);
+            if(listaHotelesDisponibles.isEmpty())
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            return ResponseEntity.ok(listaHotelesDisponibles);
+            
+        } catch (Exception e) {
+            
+            logger.error("Hotel - Dar disponibles: ", e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+
+        }
+        
 
     }
 
     @GetMapping("/{id}")    
     public ResponseEntity<Hotel> darPorId(@PathVariable long id){
+
+        logger.info("Hotel - Dar por id: "+id);
+
+        try {
+
+            if(iHotelServ.buscarPorId(id).isPresent())
+                return ResponseEntity.ok(iHotelServ.buscarPorId(id).get());
+            else
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+        } catch (Exception e) {
+            
+            logger.error("Hotel - Dar por id: ", e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+
+        }
         
-        Hotel unHotel = iHotelServ.buscarPorId(id).orElseThrow();   
-        
-        return ResponseEntity.ok(unHotel);
 
     }
 
     @GetMapping("/{id}/imagenes")
     public ResponseEntity<List<Imagen>> darImagenes(@PathVariable long id) {
 
-        List<Imagen> unaListaDeImagenes = iImagenServ.buscarPorHotel(id);
+        logger.info("Hotel - Dar imagenes: "+id);
 
-        if(unaListaDeImagenes.isEmpty())
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        return ResponseEntity.ok(unaListaDeImagenes);
+        try {
+
+            List<Imagen> unaListaDeImagenes = iImagenServ.buscarPorHotel(id);
+
+            if(unaListaDeImagenes.isEmpty())
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            return ResponseEntity.ok(unaListaDeImagenes);
+            
+        } catch (Exception e) {
+
+            logger.error("Hotel - Dar imagenes: ", e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+
+        }
+
+        
         
     }
 
     @PostMapping("/{id}/habitaciones")
     public ResponseEntity<?> darHabitaciones(@RequestBody HotelHabitacion unHotelHabitacion) {
+
+        logger.info("Hotel - Dar habitaciones: "+unHotelHabitacion);
+
+        try {
+            
+            List<Map<Object,Object>> listaHabitacion = iHabitacionServ.buscarPorHotel(unHotelHabitacion.getFechaInicio(), unHotelHabitacion.getFechaFin(), unHotelHabitacion.getId());
+
+            if(listaHabitacion.isEmpty())
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+            return ResponseEntity.ok(listaHabitacion);
+
+        } catch (Exception e) {
+
+            logger.error("Hotel - Dar habitaciones: ", e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
         
-        List<Map<Object,Object>> listaHabitacion = iHabitacionServ.buscarPorHotel(unHotelHabitacion.getFechaInicio(), unHotelHabitacion.getFechaFin(), unHotelHabitacion.getId());
-
-        if(listaHabitacion.isEmpty())
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-
-        return ResponseEntity.ok(listaHabitacion);
+        
 
     }
 
     @PostMapping("/nombre")
     public ResponseEntity<?> darPorNombre(@RequestBody HotelNombre unHotelNombre) {
-        
-        List<Map<Object,Object>> listaHotelesPorNombre = iHotelServ.buscarPorNombre(unHotelNombre.getNombre());
 
-        if(listaHotelesPorNombre.isEmpty())
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        logger.info("Hotel - Dar por nombre: "+unHotelNombre);
+
+        try {
+            
+            List<Map<Object,Object>> listaHotelesPorNombre = iHotelServ.buscarPorNombre(unHotelNombre.getNombre());
+
+            if(listaHotelesPorNombre.isEmpty())
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            
+            return ResponseEntity.ok(listaHotelesPorNombre);
+
+        } catch (Exception e) {
+
+            logger.error("Hotel - Dar por nombre: "+e);
+
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+            
+        }
         
-        return ResponseEntity.ok(listaHotelesPorNombre);
+        
     }
     
     
