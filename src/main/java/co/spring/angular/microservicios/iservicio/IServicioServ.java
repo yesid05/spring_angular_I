@@ -1,10 +1,9 @@
 package co.spring.angular.microservicios.iservicio;
 
-import java.util.List;
-import java.util.Map;
+import org.json.JSONArray;
 
 public interface IServicioServ {
 
-    List<Map<Object, Object>> darServicioPorHotel(String unIdHotel);
+    JSONArray darServicioPorHotel(String unIdHotel);
 
 }

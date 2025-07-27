@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,9 +19,9 @@ public class HabitacionServ implements IHabitacionServ{
     private HabitacionRepo habitacionRepo;
 
     @Override
-    public List<Map<Object, Object>> buscarPorHotel(String unaFechaInicio,String unaFechaFin,long unId) {
+    public List<JSONObject> buscarPorHotel(String unaFechaInicio,String unaFechaFin,long unId) {
         
-        List<Map<Object,Object>> listaPorHotel = new ArrayList<>();
+        List<JSONObject> listaPorHotel = new ArrayList<>();
 
         for (Object[] fila : habitacionRepo.darHabitacionesPorHotel(unaFechaInicio,unaFechaFin,unId)) {
             
@@ -33,7 +34,7 @@ public class HabitacionServ implements IHabitacionServ{
             objetoMap.put("precio",((Number)fila[4]).doubleValue());
             objetoMap.put("ocupada", (((Number)fila[5]).intValue() > 0 ? true : false));
 
-            listaPorHotel.add(objetoMap);
+            listaPorHotel.add(new JSONObject(objetoMap));
 
         }
 

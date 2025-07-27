@@ -1,12 +1,14 @@
 package co.spring.angular.microservicios.controlador;
 
 import java.util.List;
-import java.util.Map;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,19 +28,19 @@ public class ServicioCtrl {
     @Autowired
     private IServicioServ servicioServ;
     
-    @GetMapping("/{id}")
+    @GetMapping(path = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> darServicioPorHotel(@PathVariable String id){
 
         logger.info("Servicio - Dar servicio por hotel: "+id);
 
         try {
 
-            List<Map<Object,Object>> listaServicios = servicioServ.darServicioPorHotel(id);
+            JSONArray listaServicios = servicioServ.darServicioPorHotel(id);
 
             if(listaServicios.isEmpty())
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
-            return ResponseEntity.ok(listaServicios);  
+            return ResponseEntity.ok(listaServicios.toString());  
             
         } catch (Exception e) {
             

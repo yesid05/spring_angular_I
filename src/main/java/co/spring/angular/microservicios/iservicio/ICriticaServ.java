@@ -1,10 +1,11 @@
 package co.spring.angular.microservicios.iservicio;
 
 import java.util.List;
-import java.util.Map;
+
+import org.json.JSONObject;
 
 public interface ICriticaServ {
 
-    List<Map<Object,Object>> darCriticaPorHotel(String idHotel);
+    List<JSONObject> darCriticaPorHotel(String idHotel);
 
 }

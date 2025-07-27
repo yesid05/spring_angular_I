@@ -1,8 +1,8 @@
 package co.spring.angular.microservicios.controlador;
 
 import java.util.List;
-import java.util.Map;
 
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,11 +51,11 @@ public class HotelCtrl {
         logger.info("Hotel - Dar disponibles: "+unHotelDisponible);
 
         try {
-            List<Map<Object,Object>> listaHotelesDisponibles = iHotelServ.darHotelesDisponibles(unHotelDisponible.getFechaInicio(), unHotelDisponible.getFechaFin(),unHotelDisponible.getUnaCiudad(),unHotelDisponible.getUnNumeroPasajero());
+            List<JSONObject> listaHotelesDisponibles = iHotelServ.darHotelesDisponibles(unHotelDisponible.getFechaInicio(), unHotelDisponible.getFechaFin(),unHotelDisponible.getUnaCiudad(),unHotelDisponible.getUnNumeroPasajero());
                 
             if(listaHotelesDisponibles.isEmpty())
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-            return ResponseEntity.ok(listaHotelesDisponibles);
+            return ResponseEntity.ok(listaHotelesDisponibles.toString());
             
         } catch (Exception e) {
             
@@ -116,19 +116,19 @@ public class HotelCtrl {
         
     }
 
-    @PostMapping("/{id}/habitaciones")
+    @PostMapping(path = "/{id}/habitaciones", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> darHabitaciones(@RequestBody HotelHabitacion unHotelHabitacion) {
 
         logger.info("Hotel - Dar habitaciones: "+unHotelHabitacion);
 
         try {
             
-            List<Map<Object,Object>> listaHabitacion = iHabitacionServ.buscarPorHotel(unHotelHabitacion.getFechaInicio(), unHotelHabitacion.getFechaFin(), unHotelHabitacion.getId());
+            List<JSONObject> listaHabitacion = iHabitacionServ.buscarPorHotel(unHotelHabitacion.getFechaInicio(), unHotelHabitacion.getFechaFin(), unHotelHabitacion.getId());
 
             if(listaHabitacion.isEmpty())
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
-            return ResponseEntity.ok(listaHabitacion);
+            return ResponseEntity.ok(listaHabitacion.toString());
 
         } catch (Exception e) {
 
@@ -141,19 +141,19 @@ public class HotelCtrl {
 
     }
 
-    @PostMapping("/nombre")
+    @PostMapping( path = "/nombre", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> darPorNombre(@RequestBody HotelNombre unHotelNombre) {
 
         logger.info("Hotel - Dar por nombre: "+unHotelNombre);
 
         try {
             
-            List<Map<Object,Object>> listaHotelesPorNombre = iHotelServ.buscarPorNombre(unHotelNombre.getNombre());
+            List<JSONObject> listaHotelesPorNombre = iHotelServ.buscarPorNombre(unHotelNombre.getNombre());
 
             if(listaHotelesPorNombre.isEmpty())
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             
-            return ResponseEntity.ok(listaHotelesPorNombre);
+            return ResponseEntity.ok(listaHotelesPorNombre.toString());
 
         } catch (Exception e) {
 

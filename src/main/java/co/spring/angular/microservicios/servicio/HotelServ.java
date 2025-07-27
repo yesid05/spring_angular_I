@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -24,9 +25,9 @@ public class HotelServ implements IHotelServ{
     private ICriticaServ iCriticaServ;
 
     @Override
-    public List<Map<Object, Object>> darHotelesDisponibles(String unaFechaInicio, String unaFechaFin, String unaCiudad, int unNumeroPasajero) {
+    public List<JSONObject> darHotelesDisponibles(String unaFechaInicio, String unaFechaFin, String unaCiudad, int unNumeroPasajero) {
         
-        List<Map<Object, Object>> listaHotelesDisponibles = new ArrayList<>();
+        List<JSONObject> listaHotelesDisponibles = new ArrayList<>();
 
         for (Object[] fila : hotelRepo.darHotelesDisponibles(unaFechaInicio, unaFechaFin, unaCiudad, unNumeroPasajero)) {
             
@@ -42,7 +43,7 @@ public class HotelServ implements IHotelServ{
 
             objetoMap.put("hotelCritica", iCriticaServ.darCriticaPorHotel(String.valueOf(((Number)fila[0]).longValue())));
 
-            listaHotelesDisponibles.add(objetoMap);
+            listaHotelesDisponibles.add(new JSONObject(objetoMap));
 
         }
 
@@ -50,8 +51,8 @@ public class HotelServ implements IHotelServ{
     }
 
     @Override
-    public List<Map<Object,Object>> buscarPorNombre(String unNombre) {
-        List<Map<Object,Object>> listaHotelesPorNombre = new ArrayList<>();
+    public List<JSONObject> buscarPorNombre(String unNombre) {
+        List<JSONObject> listaHotelesPorNombre = new ArrayList<>();
 
         for (Object[] fila : hotelRepo.darHotelPorNombre(unNombre)) {
             
@@ -67,7 +68,7 @@ public class HotelServ implements IHotelServ{
 
             objetoMap.put("hotelCritica", iCriticaServ.darCriticaPorHotel(fila[0].toString()));
 
-            listaHotelesPorNombre.add(objetoMap);
+            listaHotelesPorNombre.add(new JSONObject(objetoMap));
 
         }
 

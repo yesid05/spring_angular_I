@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,9 +19,9 @@ public class CriticaServ implements ICriticaServ{
     private CriticaRepo criticaRepo;
 
     @Override
-    public List<Map<Object, Object>> darCriticaPorHotel(String unIdHotel) {
+    public List<JSONObject> darCriticaPorHotel(String unIdHotel) {
         
-        List<Map<Object,Object>> listaCriticaPorHotel = new ArrayList<>();
+        List<JSONObject> listaCriticaPorHotel = new ArrayList<>();
 
         for (Object[] fila : criticaRepo.darCriticaPorHotel(unIdHotel)) {
             
@@ -29,7 +30,7 @@ public class CriticaServ implements ICriticaServ{
             objetoMap.put("hotelCalificacion", (Double)fila[0]);
             objetoMap.put("hotelDescripcion",(String)fila[1]);
 
-            listaCriticaPorHotel.add(objetoMap);
+            listaCriticaPorHotel.add(new JSONObject(objetoMap));
 
         }
 

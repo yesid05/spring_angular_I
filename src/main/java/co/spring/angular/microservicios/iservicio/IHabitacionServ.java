@@ -1,10 +1,11 @@
 package co.spring.angular.microservicios.iservicio;
 
 import java.util.List;
-import java.util.Map;
+
+import org.json.JSONObject;
 
 public interface IHabitacionServ {
 
-    List<Map<Object,Object>> buscarPorHotel(String unaFechaInicio,String unaFechaFin,long unId);
+    List<JSONObject> buscarPorHotel(String unaFechaInicio,String unaFechaFin,long unId);
 
 }
