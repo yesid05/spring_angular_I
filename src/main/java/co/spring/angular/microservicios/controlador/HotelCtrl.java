@@ -24,9 +24,10 @@ import co.spring.angular.microservicios.validador.HotelNombre;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
-
+@CrossOrigin(origins = "http://angular:4200")
 @RestController
 @RequestMapping(path = "/api/hotel")
 public class HotelCtrl {
