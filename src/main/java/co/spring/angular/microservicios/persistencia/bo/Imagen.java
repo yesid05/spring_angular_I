@@ -8,6 +8,8 @@ import jakarta.persistence.ManyToOne;
 @Entity
 public class Imagen {
 
+    public static final String URL_IMG = "/img/";
+
     @Id
     private long id;
 
