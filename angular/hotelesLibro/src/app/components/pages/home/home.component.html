@@ -9,7 +9,7 @@
       <p>
         Buscar hoteles en el mundo
       </p>
-      <form action="" [formGroup]="formulario" (ngSubmit)="cargarDatos()">
+      <form action="" [formGroup]="formulario" (ngSubmit)="cargarDatosHotelesDisponibles()">
         <div class="row align-items-center">
           <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
             <div class="form-group">
@@ -75,4 +75,4 @@
   </div>
 </div>
 
-<app-hotel-list></app-hotel-list>
+<app-hotel-list [hotelDisponibleList]="hotelDisponibleList" [hotelServicioList]="hotelServicioList"></app-hotel-list>

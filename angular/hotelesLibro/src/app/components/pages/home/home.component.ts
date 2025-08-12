@@ -3,7 +3,7 @@ import { TopHeaderComponent } from '../../common/top-header/top-header.component
 import { NavbarComponent } from "../../common/navbar/navbar.component";
 import { DpDatePickerModule } from 'ng2-date-picker';
 import { HotelListComponent } from "../hotel-list/hotel-list.component";
-import { IHotelDisponible } from '../../../interface/hotelResponse';
+import { IHotelDisponible, IHotelServicio } from '../../../interface/hotelResponse';
 import { HotelServ } from '../../../services/hotel.service';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -26,6 +26,7 @@ export class HomeComponent {
     format: 'YYYY-MM-DD'
   }
   hotelDisponibleList:IHotelDisponible[] = [];
+  hotelServicioList:IHotelServicio[] = [];
 
   formulario: FormGroup;
 
@@ -37,20 +38,37 @@ export class HomeComponent {
       txtLugar: [''],
       txtPasajero: ['']
     });
-    
-    this.cargarDatos();
+
   }
 
-  cargarDatos():void{ 
+  cargarDatosHotelesDisponibles():void{ 
 
     const{txtFechaInicio,txtFechaFin,txtLugar,txtPasajero} = this.formulario.value;
 
     this.hotelServ.darHotelesDisponibles(txtFechaInicio,txtFechaFin,txtLugar,txtPasajero)
       .subscribe((data:any) => {
         this.hotelDisponibleList = data;
-        console.log(this.hotelDisponibleList);
-      })
+        this.cargarDatosServicios();
+      });
+
+    
   }
+
+  cargarDatosServicios():void{
+
+    let idHotelArray:string[]=[]
+    this.hotelDisponibleList.forEach((unHotel:IHotelDisponible) => {
+      idHotelArray.push(unHotel.hotelId.toString());
+    })
+
+    this.hotelServ.darServiciosPorHotel(idHotelArray.toString())
+      .subscribe((data:any) => {
+        console.log(data);
+        this.hotelServicioList = data;
+      })
+
+  }
+
 
   
 
