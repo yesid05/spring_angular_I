@@ -1,12 +1,13 @@
-import { Component,Input, OnChanges, OnInit } from '@angular/core';
+import { Component,Input, OnChanges } from '@angular/core';
 import { IHotelDisponible, IHotelServicio } from '../../../interface/hotelResponse';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-hotel-list',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,RouterLink],
   templateUrl: './hotel-list.component.html',
   styleUrl: './hotel-list.component.css'
 })
@@ -14,6 +15,9 @@ export class HotelListComponent implements OnChanges{
 
   @Input() hotelDisponibleList:IHotelDisponible[]=[];
   @Input() hotelServicioList:IHotelServicio[]=[];
+
+  @Input() fechaInicio!:string
+  @Input() fechaFin!:string
 
   opcionesOrdenar:any[] = [
     {"id":0,"nombre":"Mayor a menor precio"},

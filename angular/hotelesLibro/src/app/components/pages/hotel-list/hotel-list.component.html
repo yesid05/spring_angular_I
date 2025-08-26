@@ -65,7 +65,7 @@
                       <span> {{ hotel.hotelCritica[0].hotelCalificacion }} </span>
                       <span> {{ hotel.hotelCritica[0].hotelDescripcion }} </span>
                     </div>
-                    <a href="">Reservar</a>
+                    <a [routerLink]="['/hotel',hotel.hotelId]" [queryParams]="{fechaInicio,fechaFin}">Reservar</a>
                   </div>
                 </div>
               </div>

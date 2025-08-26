@@ -41,14 +41,21 @@ export class HomeComponent {
 
   }
 
+  cargarDatosArrayHotel(data:any):void{
+
+    this.hotelDisponibleList=data;
+    this.cargarDatosServicios();
+
+  }
+
   cargarDatosHotelesDisponibles():void{ 
 
     const{txtFechaInicio,txtFechaFin,txtLugar,txtPasajero} = this.formulario.value;
 
     this.hotelServ.darHotelesDisponibles(txtFechaInicio,txtFechaFin,txtLugar,txtPasajero)
       .subscribe((data:any) => {
-        this.hotelDisponibleList = data;
-        this.cargarDatosServicios();
+        console.log(data);
+        this.cargarDatosArrayHotel(data);
       });
 
     
@@ -67,6 +74,15 @@ export class HomeComponent {
         this.hotelServicioList = data;
       })
 
+  }
+
+  cargarDatosBuscarHotelPornombre(unNombre:string):void{
+
+    this.hotelServ.darHotelPorNombre(unNombre)
+      .subscribe((data:any) => {
+        console.log(data);
+        this.cargarDatosArrayHotel(data);
+      })
   }
 
 

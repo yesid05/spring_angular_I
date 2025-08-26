@@ -5,6 +5,8 @@
 :root{
   --paragraphColor: #696969;
   --primaryColor: #924dff;
+  --background-color-header: #cff4fc;
+  --background-color-img: #e9ecef;
 }
 
 .bg-f3f7ff{
