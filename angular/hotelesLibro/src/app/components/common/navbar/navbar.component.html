@@ -17,8 +17,8 @@
 
       <!--Formulario de busqueda-->
       <div>
-        <form action="" class="d-flex">
-          <input class="form-control" type="search" name="buscar" id="txtBuscar" placeholder="Buscar" aria-label="Buscar">
+        <form [formGroup]="formulario" (ngSubmit)="enviarNombreHotel()" class="d-flex">
+          <input class="form-control" type="search" formControlName="txtBuscar" id="txtBuscar" placeholder="Buscar" aria-label="Buscar">
           <button  class="btn btn-outline-success"><i class="bi bi-search"></i></button>
         </form>
       </div>
