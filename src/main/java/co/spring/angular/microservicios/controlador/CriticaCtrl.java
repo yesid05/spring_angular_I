@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@CrossOrigin(origins = "http://angular:4200")
+@CrossOrigin(origins = {"http://angular:4200","http://localhost:4200"})
 @RestController
 @RequestMapping(path = "/api/critica")
 public class CriticaCtrl {

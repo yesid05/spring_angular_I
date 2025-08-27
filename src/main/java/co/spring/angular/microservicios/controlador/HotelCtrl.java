@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
-@CrossOrigin(origins = "http://angular:4200")
+@CrossOrigin(origins = {"http://angular:4200","http://localhost:4200"})
 @RestController
 @RequestMapping(path = "/api/hotel")
 public class HotelCtrl {
