@@ -1,0 +1,78 @@
+<app-top-header></app-top-header>
+<app-navbar (nombreHotel)="cargarDatosBuscarHotelPornombre($event)"></app-navbar>
+
+<!--Página de busqueda-->
+<div class="home-area">
+  <div class="container">
+    <div class="home-area-cuerpo p-3">
+      <h2>Hoteles del mundo</h2>
+      <p>
+        Buscar hoteles en el mundo
+      </p>
+      <form action="" [formGroup]="formulario" (ngSubmit)="cargarDatosHotelesDisponibles()">
+        <div class="row align-items-center">
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+            <div class="form-group">
+              <label for="txtLugar" class="form-label">Lugar:</label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="bi bi-geo-alt-fill"></i></div>
+                <input type="text" class="form-control form-control-sm" formControlName="txtLugar" id="txtLugar">
+              </div>
+
+            </div>
+          </div>
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+            <div class="form-group">
+              <label for="txtPasajero" class="form-label">Pasajero(s):</label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="bi bi-people-fill"></i></div>
+                <input type="text" class="form-control form-control-sm"  formControlName="txtPasajero" id="txtPasajero">
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+            <div class="form-group">
+              <label for="txtFechaInicio" class="form-label">Fecha Entrada:</label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="bi bi-calendar"></i></div>
+                <dp-date-picker
+                  formControlName="txtFechaInicio"
+                  theme="dp-material"
+                  class="form-control"
+                  placeholder="Ingrese la fecha de entrada"
+                  [config]="fechaConfig"
+                  required="true">
+                </dp-date-picker>
+                <!--<input type="text" name="txtFechaEntrada" id="txtFechaEntrada">-->
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+            <div class="form-group">
+              <label for="txtFechaFin" class="form-label">Fecha Salida:</label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="bi bi-calendar"></i></div>
+                <dp-date-picker
+                  formControlName="txtFechaFin"
+                  theme="dp-material"
+                  class="form-control"
+                  placeholder="Ingrese la fecha de salida"
+                  [config]="fechaConfig"
+                  required="true">
+                </dp-date-picker>
+              </div>
+              <!--<input type="text" name="txtFechaSalida" id="txtFechaSalida">-->
+            </div>
+          </div>
+          <div>
+            <div>
+              <button type="submit" class="btn"><i class="bi bi-search"></i></button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<app-hotel-list [hotelDisponibleList]="hotelDisponibleList" [hotelServicioList]="hotelServicioList" [fechaInicio]="formulario.value.txtFechaInicio" [fechaFin]="formulario.value.txtFechaFin"></app-hotel-list>

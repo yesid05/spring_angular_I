@@ -1,0 +1,107 @@
+<app-top-header></app-top-header>
+<app-navbar></app-navbar>
+
+<div class="container">
+    <div class="row">
+        <section>
+            <header>
+                <figure *ngFor="let unaImagen of imagen">
+                    <img *ngIf="unaImagen.principal"  src="{{unaImagen.ruta}}" alt="{{unaImagen.ruta}}" />
+                </figure>
+                <!--<span><i class="bi bi-star-fill"></i>{{ critica[0].hotelCalificacion }}<br/>{{ critica[0].hotelDescripcion }}</span>-->
+            </header>
+        
+            <h1>{{ hotel.nombre }}</h1>
+        
+            <span class="hotel-direccion"> {{ hotel.direccion.calle }} {{ hotel.direccion.numero }} </span>
+            
+            <p class="hotel-descripcion">
+                {{ hotel.descripcion }}
+            </p>
+            
+            <h2>Habitaciones</h2>
+            <div class="row hotel-fecha">
+                <div class="col-auto">
+                    <label for="txtFechaInicio" class="form-label">Fecha Entrada:</label>
+                    <div class="input-group">
+                        <div class="input-group-text"><i class="bi bi-calendar"></i></div>
+                            <!--<input type="text"  [dpDayPicker]="fechaConfig">-->
+                        <dp-date-picker
+                            [(ngModel)]="txtFechaInicio"
+                            theme="dp-material"
+                            class="form-control"
+                            placeholder="Ingrese la fecha de entrada"
+                            [config]="fechaConfig">
+                        </dp-date-picker>
+                        <!--<input type="text" name="txtFechaEntrada" id="txtFechaEntrada">-->
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <label for="txtFechaFin" class="form-label">Fecha Salida:</label>
+                    <div class="input-group">
+                        <div class="input-group-text"><i class="bi bi-calendar"></i></div>
+                        <dp-date-picker
+                            [(ngModel)]="txtFechaFin"
+                            theme="dp-material"
+                            class="form-control"
+                            placeholder="Ingrese la fecha de salida"
+                            [config]="fechaConfig">
+                        </dp-date-picker>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button class="btn" (click)="verHabitaciones()"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+
+            <ul class="hotel-habitaciones">
+                <li *ngFor="let unaHabitacion of habitacion">
+                    <section class="card">
+                        <header class="card-header">
+                            <h5 class="card-title">{{ unaHabitacion.numero }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <span *ngIf="unaHabitacion.ocupada;else elseBlock" class="badge text-bg-danger">Ocupada</span>
+                            
+                                <ng-template #elseBlock class="badge text-bg-succes"><span class="badge text-bg-success">Libre</span></ng-template>
+                            </h6>
+                        </header>
+                        <div class="card-body">
+                            <p class="habitacion-descripcion card-text">
+                                <span>Número de psajeros:</span>
+                                {{ unaHabitacion.numeroPasajero }}
+                            </p>
+                            <p class="habitacion-precio">
+                                <span>Precio:</span>
+                                {{ unaHabitacion.precio }}
+                            </p>
+                            <a class="card-link">Reservar</a>
+                        </div>
+                    </section>
+                </li>
+            </ul>
+            
+            <h2>Imagenes</h2>
+
+            <ul class="hotel-imagenes">
+                <li *ngFor="let unaImagen of imagen">
+                    <figure>
+                        <img src="{{unaImagen.ruta}}" alt="{{unaImagen.ruta}}" class="img-thumbnail" srcset="">
+                    </figure>
+                </li>
+            </ul>
+
+            <h2>Comentarios</h2>
+
+            <footer>
+                <ul class="hotel-criticas">
+                    <li *ngFor="let critica of hotel.criticas">
+                        <span><i class="bi bi-star-fill"></i>{{ critica.calificacion }}</span>
+                        <span>{{ critica.descripcion }}</span>
+                    </li>
+                </ul>
+            </footer>
+        </section>
+    </div>
+</div>
+
+

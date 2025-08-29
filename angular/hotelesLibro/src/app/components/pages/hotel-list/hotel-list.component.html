@@ -1,0 +1,79 @@
+<div class="hotel-list-area">
+  <div class="container">
+    <div class="row">
+      <!--sidebar-->
+      <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-3 col-sm-12 co-12">
+        <div class="hotel-list-sidebar">
+          <div class="hotel-list-sidebar-search">
+            <h4>Buscar aquí</h4>            
+            <div class="input-group">
+              <input type="text" class="form-control" id="txtNombre" [(ngModel)]="txtNombre" ngModel placeholder="Buscar...">
+              <button type="submit" class="btn" (click)="buscarHotelPorNombre()"><i class="bi bi-search"></i></button>
+            </div>
+          </div>
+          <div class="hotel-list-sidebar-price">
+            <h4>Precio</h4>
+            <select class="form-select" [(ngModel)]="slcPrecio">
+              <option [value]="item.id" *ngFor="let item of opcionesPrecio">{{ item.precio }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <!--lista de hoteles-->
+      <div class="col-xxl-9 col-xl-9 col-lg-9 col-md-9 col-sm-12 col-12">
+        <div class="hotel-list-main">
+          <ul class="hotel-list-main-option d-flex justify-content-between">
+            <li><span>{{ hotelDisponibleList.length }}</span></li>
+            <li>
+              <select (change)="hotelDisponibleSort()" [(ngModel)]="slcOrdenar">
+                <option [value]="item.id" *ngFor="let item of opcionesOrdenar">{{ item.nombre }}</option>
+              </select>
+            </li>
+          </ul>
+          <ul class="hotel-list-main-cards">
+            <li class="card" *ngFor="let hotel of hotelDisponibleList">
+              <div class="row">
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12">
+                  <div class="card-header">
+                    <a href="" class="d-block">
+                      <img src="{{hotel.hotelImagen}}" alt="{{hotel.hotelImagen}}" srcset="">
+                    </a>
+                  </div>
+                </div>
+                <div class="col-xxl-9 col-xl-9 col-lg-9 col-md-9 col-sm-12 col-12">
+                  <div class="card-body">
+                    <h4><a> {{hotel.hotelNombre}} </a></h4>
+
+                    <p> {{ hotel.hotelDescripcion }} </p>
+                    <div class="card-body-service" *ngFor="let hotelServicio of hotelServicioList">
+
+                      <div *ngIf="hotelServicio.id==hotel.hotelId">
+                        <span *ngFor="let servicio of hotelServicio.servicios">
+                          <i *ngIf="servicio.id==1" class="bi bi-wifi" data-toggle="tooltip" data-placement="top" title="{{ servicio.nombre }}"></i>
+                          <i *ngIf="servicio.id==2" class="bi bi-car-front-fill" data-toggle="tooltip" data-placement="top" title="{{ servicio.nombre }}"></i>
+                          <i *ngIf="servicio.id==3" class="bi bi-people" data-toggle="tooltip" data-placement="top" title="{{ servicio.nombre }}"></i>
+                          <i *ngIf="servicio.id==4" class="bi bi-luggage" data-toggle="tooltip" data-placement="top" title="{{ servicio.nombre }}"></i>
+                          <i *ngIf="servicio.id==5" class="bi bi-recycle" data-toggle="tooltip" data-placement="top" title="{{ servicio.nombre }}"></i>
+                          <i *ngIf="servicio.id==6" class="bi bi-egg-fried" data-toggle="tooltip" data-placement="top" title="{{ servicio.nombre }}"></i>
+                        </span>                        
+                      </div>
+                    </div>
+                    <div> {{ hotel.hotelDireccion }} </div>
+                    <div> {{ hotel.hotelPrecio }} <span>por noche</span></div>
+                    <div class="card-body-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <span> {{ hotel.hotelCritica[0].hotelCalificacion }} </span>
+                      <span> {{ hotel.hotelCritica[0].hotelDescripcion }} </span>
+                    </div>
+                    <a [routerLink]="['/hotel',hotel.hotelId]" [queryParams]="{fechaInicio,fechaFin}">Reservar</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
