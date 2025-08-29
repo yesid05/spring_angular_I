@@ -36,6 +36,15 @@ Contenedores para la aplicación cliente
 ------------------------------------------------------------------------
 -- Aplicación cliente
 
+------------------------------------------------------------------------
+Desplegar con docker swarm
+------------------------------------------------------------------------ 
+
+-- Sin variables de entorno
+sudo docker stack deploy -c stack.yml spring
+
+-- Archivo .env por defecto en la ruta relativa
+sudo env $(cat .env | xargs) docker stack deploy -c stack.yml spring
 
 ------------------------------------------------------------------------
 Desplegar con docker compose
