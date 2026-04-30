@@ -1,0 +1,57 @@
+
+------------------------------------------------------------------------
+Red de los contenedores
+------------------------------------------------------------------------
+sudo docker network create -d bridge spring-net
+
+------------------------------------------------------------------------
+Contenedores para el manejo de base de datos
+------------------------------------------------------------------------
+-- Ambiente local y desarrollo
+sudo docker run --name mysql --network spring-net -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=springdb -p 3306:3306 -d mysql:8.0-debian
+
+-- Ambiente producción
+sudo docker run --name mysql --network spring-net -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=springdb -d mysql:8.0-debian
+
+-- Php my admin
+sudo docker run --name mysqladmin --network spring-net -e PMA_HOST=mysql -e MYSQL_ROOT_PASSWORD=root123 -p 80:80 -d phpmyadmin:5.2.1-apache
+sudo docker run --name mysqladmin --network spring-net -e PMA_ARBITRARY=1 -p 80:80 -d phpmyadmin:5.2.1-apache
+
+------------------------------------------------------------------------
+Contenedores para la aplicación spring
+------------------------------------------------------------------------
+sudo docker build -t spring-angular:1.0 .
+
+-- Ambiente local y desarrollo
+sudo docker run --name spring-angular -p 8080:8080 -d spring-angular:1.0
+
+-- Ambiente producción
+sudo docker run --name spring-angular --network spring-net -p 8080:8080 -d spring-angular:1.0
+
+-- Ejecutar contenedor con variables de entorno 
+sudo docker run --name spring-angular --env-file=.env --network spring-net -p 8080:8080 -d spring-angular:1.0
+
+------------------------------------------------------------------------
+Contenedores para la aplicación cliente
+------------------------------------------------------------------------
+-- Aplicación cliente
+
+------------------------------------------------------------------------
+Desplegar con docker swarm
+------------------------------------------------------------------------ 
+
+-- Sin variables de entorno
+sudo docker stack deploy -c stack.yml spring
+
+-- Archivo .env por defecto en la ruta relativa
+sudo env $(cat .env | xargs) docker stack deploy -c stack.yml spring
+
+------------------------------------------------------------------------
+Desplegar con docker compose
+------------------------------------------------------------------------ 
+
+-- Archivo .env por defecto en la ruta relativa
+sudo docker compose up -d
+
+-- Archivo .env como parametro
+sudo docker compose --env-file=.env up -d

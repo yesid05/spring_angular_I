@@ -1,0 +1,82 @@
+img{
+    max-width: fit-content;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+header{
+    position: relative;
+}
+
+header figure{
+    background-color: var(--background-color-img);
+}
+
+header img{
+    width: 100%;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+header > span{
+    position: absolute;
+    bottom:  0;
+    right: 50%;
+    width: auto;
+    height: 50px;
+    background: black;
+    opacity: .6;
+    color: white;
+    padding: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+header.card-header{
+    background-color: var(--background-color-header);
+}
+
+ul li{
+    list-style: none;
+    display: inline-block;
+}
+
+.hotel-fecha .col-auto:last-child{
+    position: relative;
+}
+
+.hotel-habitaciones li{
+    padding: 10px;
+}
+
+.hotel-imagenes img{
+    max-width: 200px;
+}
+
+.hotel-criticas li{
+    display: block;
+}
+
+.hotel-criticas li span:first-child{
+    margin-right: 3px;
+}
+
+.hotel-criticas li i{
+    color: #f99e29;
+}
+
+.btn{
+  color: #fff;
+  border-color: var(--primaryColor);
+  background-color: var(--primaryColor);
+  position: absolute;
+  bottom: 0;
+}
+  
+.btn:hover{
+  color: #fff;
+  background-color: var(--primaryColor);
+}
